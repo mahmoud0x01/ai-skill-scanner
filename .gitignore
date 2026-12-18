@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+*.py[cod]
+.venv/
+build/
+dist/
+.DS_Store
+reports/
+.impeccable/

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-skill-scanner"
+version = "0.1.0"
+description = "Offline static security scanner for AI agent skills"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Mahmoud Adel"}]
+keywords = ["agent-skills", "security", "static-analysis", "prompt-injection"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+
+[project.scripts]
+ai-skill-scanner = "ai_skill_scanner.cli:main"
+
+[project.urls]
+Repository = "https://github.com/mahmoud0x01/ai-skill-scanner"
+Issues = "https://github.com/mahmoud0x01/ai-skill-scanner/issues"
+
+[tool.setuptools.package-data]
+ai_skill_scanner = ["report.html"]

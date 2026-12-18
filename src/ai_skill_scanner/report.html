@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI Skill Scanner · Scan report</title>
+<style>
+:root{color-scheme:light;--paper:#f6f5ef;--surface:#fffef8;--ink:#19241f;--muted:#4f6157;--rule:#d1d9cc;--accent:#175a42;--critical:#8e2544;--high:#9b361f;--medium:#77500c;--low:#37576c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{max-inline-size:67rem;margin-inline:auto;padding:clamp(1.125rem,5vw,4rem)}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1{font:normal clamp(2.75rem,7vw,5rem)/.98 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+h2{font:normal 2rem/1.15 Georgia,serif;letter-spacing:-.025em}
+h3{font-size:1.05rem;line-height:1.3}
+p{max-inline-size:72ch}
+a{color:var(--accent);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:#c8e5d3;color:#132f22}
+code,.numbers,.meta{font-variant-numeric:tabular-nums}
+code{font:.89em/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+header{padding-block:.75rem 1.6rem;border-block-start:4px solid var(--accent)}
+header p{margin-block-start:.85rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-block:0 1.25rem;border-block:1px solid var(--rule)}
+.stats>div{display:flex;flex-direction:column-reverse;padding:.7rem clamp(.5rem,2vw,1rem)}
+.stats>div+div{border-inline-start:1px solid var(--rule)}
+.stats dt{font-size:.85rem;font-weight:650}
+.stats dd{font:2rem/1.25 Georgia,serif}
+.critical{--severity:var(--critical)}.high{--severity:var(--high)}.medium{--severity:var(--medium)}.low{--severity:var(--low)}
+.stats dt,.severity{color:var(--severity)}
+.meta{display:flex;flex-wrap:wrap;gap:.25rem 1.2rem;color:var(--muted);font-size:.88rem}
+.notice{margin-block-start:.8rem;font-size:.93rem}
+.scope{margin-block:1rem 1.85rem;color:var(--muted)}
+summary{cursor:pointer;font-weight:650;width:fit-content}
+.scope ul,.coverage ul{margin-top:.5rem;padding-inline-start:1.35rem}
+li+li{margin-block-start:.4rem}
+.layout{display:grid;grid-template-columns:9.5rem minmax(0,1fr);align-items:start;gap:2rem;border-block-start:1px solid var(--rule);padding-block-start:1.6rem}
+nav{position:sticky;top:1rem;display:flex;flex-direction:column;gap:.55rem;padding-block:.2rem}
+nav a{font-size:.9rem;width:fit-content}
+.list>section+section{margin-block-start:2.1rem}
+.entries{margin-block-start:.8rem;border-block-start:1px solid var(--rule)}
+article{padding:1.05rem 1rem 1.2rem;background:var(--surface);border-block-end:1px solid var(--rule)}
+.article-head{display:flex;flex-wrap:wrap;gap:.25rem .8rem;align-items:baseline;justify-content:space-between}
+.severity{font-size:.82rem;font-weight:750}
+.category{display:block;margin:.35rem 0;color:var(--muted);font-size:.82rem}
+.location{display:block;margin-bottom:.6rem}
+article p+p{margin-top:.35rem}
+article p{font-size:.94rem}
+.coverage{margin-top:2.4rem;border-block-start:1px solid var(--rule);padding-block-start:1.15rem}
+.coverage p,.empty{margin-top:.7rem}
+footer{margin-top:2.4rem;border-block-start:1px solid var(--rule);padding-block-start:.85rem;color:var(--muted);font-size:.85rem}
+@media(max-width:620px){.layout{grid-template-columns:minmax(0,1fr);gap:1rem}nav{position:static;flex-direction:row;flex-wrap:wrap;gap:.45rem 1rem}.stats dt{font-size:.79rem}article{padding-inline:.75rem}}
+@media print{body{background:#fff}main{padding:0}.layout{display:block}nav{display:none}article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>AI Skill Scanner</h1>
+<p>Static security scan · ${date} UTC</p>
+</header>
+<dl class="stats" aria-label="Findings by severity">${stats}</dl>
+<div class="meta">${metrics}</div>
+<p class="notice">${status}</p>
+<details class="scope"><summary>Scan targets (${target_count})</summary><ul>${targets}</ul></details>
+<div class="layout">
+<nav aria-label="Report sections">${navigation}</nav>
+<div class="list">${findings}</div>
+</div>
+<section class="coverage" id="coverage"><h2>Scan coverage</h2>${coverage}</section>
+<footer>AI Skill Scanner ${version}. Findings are static signals for human review.</footer>
+</main>
+</body>
+</html>
